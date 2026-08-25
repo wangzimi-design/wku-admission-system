@@ -1,0 +1,2 @@
+# Deny direct access to all files in /config/
+Require all denied

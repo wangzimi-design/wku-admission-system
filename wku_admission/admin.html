@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel – WKU Admission</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-mark sm">WKU</span>
+    <span>Administrator Panel</span>
+  </div>
+  <div class="user-chip">
+    <span>Admin Root · Admin</span>
+    <a href="index.html" class="btn ghost sm">Logout</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <a class="nav-item active" href="#overview">Overview</a>
+      <a class="nav-item" href="#users">Users</a>
+      <a class="nav-item" href="#programs">Programs</a>
+      <a class="nav-item" href="#reports">Reports</a>
+      <a class="nav-item" href="#deadlines">Deadlines</a>
+      <a class="nav-item" href="#announce">Announcements</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <h2>System Overview</h2>
+    <p class="muted">Live admission statistics, user management, and global settings.</p>
+
+    <section class="cards">
+      <div class="card stat"><div class="stat-label">Total Applicants</div><div class="stat-value">847</div></div>
+      <div class="card stat"><div class="stat-label">Approved</div><div class="stat-value status approved">312</div></div>
+      <div class="card stat"><div class="stat-label">Pending Review</div><div class="stat-value status pending">186</div></div>
+      <div class="card stat"><div class="stat-label">Enrolled</div><div class="stat-value status approved">258</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h3>Application Trends by Program</h3></div>
+      <div class="chart">
+        <div class="bar"><span class="bar-label">B.S. Computer Science</span><div class="bar-track"><div class="bar-fill" style="width:78%">312 apps</div></div></div>
+        <div class="bar"><span class="bar-label">B.B.A. Int'l Business</span><div class="bar-track"><div class="bar-fill" style="width:62%">241 apps</div></div></div>
+        <div class="bar"><span class="bar-label">M.S. Data Science</span><div class="bar-track"><div class="bar-fill" style="width:45%">169 apps</div></div></div>
+        <div class="bar"><span class="bar-label">B.A. English</span><div class="bar-track"><div class="bar-fill" style="width:32%">125 apps</div></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="users">
+      <div class="panel-head">
+        <h3>User Management</h3>
+        <button class="btn primary sm">+ Add User</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>U-001</td><td>Alice Chen</td><td>alice@stu.wku.edu.cn</td><td>Student</td><td><span class="status approved">Active</span></td><td><a href="#">Edit</a> · <a href="#">Disable</a></td></tr>
+          <tr><td>U-004</td><td>Dr. James Wong</td><td>jwong@wku.edu.cn</td><td>Officer</td><td><span class="status approved">Active</span></td><td><a href="#">Edit</a> · <a href="#">Disable</a></td></tr>
+          <tr><td>U-005</td><td>Linda Park</td><td>lpark@wku.edu.cn</td><td>Officer</td><td><span class="status approved">Active</span></td><td><a href="#">Edit</a> · <a href="#">Disable</a></td></tr>
+          <tr><td>U-006</td><td>Admin Root</td><td>admin@wku.edu.cn</td><td>Admin</td><td><span class="status approved">Active</span></td><td><a href="#">Edit</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="reports">
+      <div class="panel-head"><h3>Reports</h3></div>
+      <div class="report-grid">
+        <div class="report-card"><h4>Monthly Admission Report</h4><p>March 2026 — 38 approved, 9 rejected, 12 pending.</p><button class="btn primary sm">Download PDF</button></div>
+        <div class="report-card"><h4>Nationality Distribution</h4><p>China 48 %, UAE 11 %, India 9 %, Spain 6 %, others 26 %.</p><button class="btn primary sm">Download CSV</button></div>
+        <div class="report-card"><h4>Document Compliance</h4><p>92 % first-time verification success rate.</p><button class="btn primary sm">Download PDF</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

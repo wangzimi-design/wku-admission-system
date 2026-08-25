@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard – WKU Admission</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-mark sm">WKU</span>
+    <span>Online Admission System</span>
+  </div>
+  <div class="user-chip">
+    <span>Alice Chen · Student</span>
+    <a href="index.html" class="btn ghost sm">Logout</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <a class="nav-item active" href="#dashboard">Dashboard</a>
+      <a class="nav-item" href="#apply">My Application</a>
+      <a class="nav-item" href="#docs">Documents</a>
+      <a class="nav-item" href="#status">Status & Offer</a>
+      <a class="nav-item" href="#notif">Notifications <span class="badge">3</span></a>
+      <a class="nav-item" href="#profile">Profile</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <h2>Welcome back, Alice</h2>
+    <p class="muted">Track your application, upload documents, and manage your admission journey.</p>
+
+    <section class="cards">
+      <div class="card stat">
+        <div class="stat-label">Application Status</div>
+        <div class="stat-value status under-review">Under Review</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-label">Program</div>
+        <div class="stat-value">B.S. Computer Science</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-label">Documents</div>
+        <div class="stat-value">2 / 3 Verified</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-label">Application Fee</div>
+        <div class="stat-value status approved">Paid ($100)</div>
+      </div>
+    </section>
+
+    <section class="panel" id="apply">
+      <div class="panel-head">
+        <h3>Application Form</h3>
+        <span class="tag">Saved · 2 hours ago</span>
+      </div>
+      <form class="auth-form two-col">
+        <label>Program of Interest
+          <select>
+            <option selected>B.S. Computer Science</option>
+            <option>B.B.A. International Business</option>
+            <option>M.S. Data Science</option>
+            <option>B.A. English</option>
+          </select>
+        </label>
+        <label>Intake Term
+          <select><option>Fall 2026</option><option>Spring 2027</option></select>
+        </label>
+        <label>GPA <input value="3.85" type="number" step="0.01"></label>
+        <label>English Test Score <input value="IELTS 7.0"></label>
+        <label class="full">Personal Statement
+          <textarea rows="4">I am passionate about artificial intelligence...</textarea>
+        </label>
+        <button type="button" class="btn primary">Save Draft</button>
+        <button type="button" class="btn success">Submit Application</button>
+      </form>
+    </section>
+
+    <section class="panel" id="docs">
+      <div class="panel-head">
+        <h3>Required Documents</h3>
+        <button class="btn primary sm">+ Upload Document</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Document</th><th>Type</th><th>Uploaded</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>alice_passport.pdf</td><td>Passport</td><td>2026-03-10</td><td><span class="status approved">Verified</span></td><td><a href="#">View</a></td></tr>
+          <tr><td>alice_transcript.pdf</td><td>Transcript</td><td>2026-03-11</td><td><span class="status approved">Verified</span></td><td><a href="#">View</a></td></tr>
+          <tr><td>alice_ielts.pdf</td><td>English Cert.</td><td>2026-03-12</td><td><span class="status pending">Pending</span></td><td><a href="#">View</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="notif">
+      <div class="panel-head"><h3>Recent Notifications</h3></div>
+      <ul class="notif-list">
+        <li><strong>2026-03-14</strong> · Your application has moved to <em>Under Review</em>.</li>
+        <li><strong>2026-03-12</strong> · IELTS document received, awaiting verification.</li>
+        <li><strong>2026-03-12</strong> · Application fee payment confirmed.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

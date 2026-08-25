@@ -1,0 +1,8 @@
+# WKU Admission System - Apache config
+
+DirectoryIndex index.php index.html
+
+# Block direct access to sensitive files
+<FilesMatch "\.(env|sql|log|md|ini)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,141 @@
+================================================================
+  WKU ADMISSION SYSTEM  —  Full WAMP / PHP Setup Guide
+================================================================
+
+WHAT YOU HAVE NOW (full feature list)
+-------------------------------------
+
+Public pages:
+  index.php              Login (with role-based redirect)
+  register.php           Self-registration for new students
+  forgot.php             Forgot-password flow (demo)
+  setup.php              One-time bcrypt initialization
+
+Student pages:
+  student.php            Dashboard (announcements + status + docs)
+  payment.php            Pay application fee ($100)
+  offer.php              View / print / accept offer letter
+  notifications.php      Full inbox with read / mark-all-read
+  profile.php            Edit name, phone, password
+
+Officer pages:
+  officer.php            Review queue (with search) + decision panel
+  officer_verify.php     Bulk document verification list
+  officer_history.php    Past reviews with mine/decision filter
+  notifications.php      Inbox
+  profile.php            Profile
+
+Admin pages:
+  admin.php              Overview, charts, upcoming deadlines, reports
+  admin_users.php        Add / edit / disable / delete users
+  admin_programs.php     CRUD programs + deadlines
+  admin_announcements.php  Publish broadcasts to all / student / officer
+  notifications.php      Inbox
+  profile.php            Profile
+
+POST handlers (under /actions/):
+  save_application.php       Draft + submit
+  upload_document.php        Student uploads
+  verify_documents.php       Officer single-app verify
+  verify_documents_bulk.php  Officer bulk verify
+  decide_application.php     Approve / Reject / Request docs
+  pay_fee.php                Process payment
+  accept_offer.php           Accept offer
+  mark_read.php              Notification read
+  file.php                   Secure file download
+  update_profile.php         Edit info + change password
+  user_save.php              Admin add/edit/toggle/delete user
+  program_save.php           Admin add/edit/toggle/delete program
+  announcement_save.php      Admin add/edit/delete announcement
+  export_csv.php             CSV reports
+
+Config:
+  config/db.php          PDO + auth + helpers
+  .htaccess              Apache config
+
+
+--------- STEP-BY-STEP INSTALLATION ---------
+
+STEP 1 — Install WAMP Server
+   https://www.wampserver.com/en/
+   Wait until the W icon in the system tray turns GREEN.
+
+STEP 2 — Copy the project
+   Copy the /prototype folder to:
+       C:\wamp64\www\
+   Rename it to:
+       wku-admission
+   Final path: C:\wamp64\www\wku-admission\index.php
+
+STEP 3 — Import the database (FRESH INSTALL)
+   1. WAMP tray → phpMyAdmin (user: root, no password)
+   2. Import → choose wku_admission.sql → Go
+   3. Verify the 9 tables exist: Users, Programs, Applications,
+      Documents, Reviews, Notifications, Payments, OfferLetters,
+      Announcements
+
+   OR — if you imported the OLD sql earlier and only need the
+   new Announcements table, import migration_announcements.sql
+   instead. It's idempotent.
+
+STEP 4 — Initialize demo passwords (ONCE)
+   Visit:  http://localhost/wku-admission/setup.php
+   You should see all 6 accounts updated.
+   Delete setup.php afterward for security.
+
+STEP 5 — Log in!
+   Open:  http://localhost/wku-admission/
+
+   DEMO ACCOUNTS:
+       Student  :  alice@stu.wku.edu.cn       /  alice123
+       Officer  :  jwong@wku.edu.cn           /  officer123
+       Admin    :  admin@wku.edu.cn           /  admin123
+
+
+--------- 8-MINUTE PRESENTATION SCRIPT ---------
+
+  1. /index.php — Show role-based login screen + forgot-password page.
+  2. Register a brand-new student to show the registration flow.
+  3. Log in as Alice. Show:
+     - Dashboard cards (live status, doc verification ratio)
+     - Announcements panel (driven by admin)
+     - Click "Pay $100" → choose Alipay → see confirmation
+     - Upload a document → see it under Documents
+     - Click "View" on a document → opens PDF/image inline
+     - Open Notifications → mark some as read
+     - Edit Profile → change password
+  4. Logout. Log in as Dr. James Wong (officer):
+     - Show pending queue with search ("alice", "Computer", "1042")
+     - Open her application → verify her docs → Approve
+     - Switch to Document Verification page → bulk update
+     - Open Review History → filter "My reviews only" + "APPROVE"
+  5. Logout. Log in as Admin:
+     - Overview now reflects Alice's approval (live numbers)
+     - Users page → add a new officer, disable an account
+     - Programs page → add a new program, edit deadline
+     - Announcements → publish a message to all students
+  6. Log back in as Alice → see the new announcement, see her
+     offer letter, click "Accept Offer" → status becomes ENROLLED.
+  7. Open the .docx report and show that the UML/DB design
+     mirrors the actual implementation.
+
+
+--------- TROUBLESHOOTING ---------
+
+"Database connection failed"
+   → WAMP not running, or you didn't import the SQL.
+
+"Invalid email or password" with demo accounts
+   → Run /setup.php once.
+
+"Announcements table doesn't exist" warnings
+   → Run migration_announcements.sql
+
+Upload fails / file 0 bytes
+   → C:\wamp64\www\wku-admission\uploads\ must be writable.
+
+Page blank
+   → Enable PHP errors: WAMP tray → PHP → php.ini →
+     display_errors = On, then Restart All Services.
+
+================================================================

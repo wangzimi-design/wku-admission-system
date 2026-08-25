@@ -1,0 +1,155 @@
+/* WKU Admission System – Prototype Styles
+   Course: CPS3962 · Modern flat UI */
+
+:root {
+  --primary:        #003366;   /* WKU navy */
+  --primary-light:  #2a5a8a;
+  --accent:         #c8102e;   /* WKU red */
+  --success:        #2e8b57;
+  --warning:        #e58a00;
+  --danger:         #c0392b;
+  --bg:             #f4f6fa;
+  --surface:        #ffffff;
+  --border:         #e3e8f0;
+  --text:           #1f2a44;
+  --muted:          #6b7689;
+  --shadow:         0 4px 14px rgba(0, 51, 102, .08);
+  --radius:         12px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+             color: var(--text); background: var(--bg); }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- AUTH ---------- */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+             background: linear-gradient(135deg, #003366 0%, #2a5a8a 100%); padding: 30px; }
+.auth-container { width: 100%; max-width: 480px; }
+.auth-card { background: var(--surface); border-radius: var(--radius); padding: 36px;
+             box-shadow: var(--shadow); }
+.auth-card.wide { max-width: 720px; }
+.logo { text-align: center; margin-bottom: 24px; }
+.logo-mark { display: inline-block; background: var(--accent); color: #fff; font-weight: 700;
+             padding: 10px 18px; border-radius: 8px; letter-spacing: 2px; font-size: 20px; }
+.logo-mark.sm { padding: 4px 10px; font-size: 14px; }
+.logo h1 { margin: 14px 0 4px; font-size: 24px; color: var(--primary); }
+.subtitle { color: var(--muted); margin: 0; font-size: 14px; }
+
+.auth-form label { display: block; margin-bottom: 14px; font-size: 14px; color: var(--text); }
+.auth-form input, .auth-form select, .auth-form textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+  margin-top: 4px; font-size: 14px; background: #fafbfd; font-family: inherit;
+}
+.auth-form input:focus, .auth-form select:focus, .auth-form textarea:focus {
+  outline: none; border-color: var(--primary); background: #fff;
+}
+.auth-form.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.auth-form.two-col .full { grid-column: span 2; }
+
+.btn { display: inline-block; padding: 10px 18px; border-radius: 8px; border: none;
+       font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .05s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.success { background: var(--success); color: #fff; }
+.btn.warn    { background: var(--warning); color: #fff; }
+.btn.danger  { background: var(--danger);  color: #fff; }
+.btn.ghost   { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+.btn.sm { padding: 6px 12px; font-size: 13px; }
+
+.auth-foot { display: flex; justify-content: space-between; margin-top: 18px; font-size: 13px; }
+.copyright { text-align: center; color: rgba(255,255,255,.7); margin-top: 24px; font-size: 12px; }
+
+/* ---------- APP LAYOUT ---------- */
+.topbar { display: flex; justify-content: space-between; align-items: center;
+          background: var(--primary); color: #fff; padding: 12px 24px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; }
+.user-chip { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+
+.layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 56px); }
+.sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px 0; }
+.sidebar nav { display: flex; flex-direction: column; }
+.nav-item { padding: 10px 22px; color: var(--text); border-left: 3px solid transparent;
+            font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+.nav-item:hover { background: var(--bg); text-decoration: none; }
+.nav-item.active { background: rgba(0,51,102,.08); border-left-color: var(--accent);
+                   color: var(--primary); font-weight: 600; }
+.badge { background: var(--accent); color: #fff; font-size: 12px; padding: 2px 8px;
+         border-radius: 12px; }
+
+.content { padding: 28px 32px; }
+.content h2 { margin: 0 0 4px; color: var(--primary); }
+.muted { color: var(--muted); margin-top: 0; }
+
+/* ---------- CARDS / STATS ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+         gap: 16px; margin: 20px 0; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 16px 18px;
+        box-shadow: var(--shadow); }
+.stat-label { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.stat-value { font-size: 20px; font-weight: 700; color: var(--primary); }
+
+.status { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px;
+          font-weight: 600; }
+.status.approved      { background: #e7f5ee; color: var(--success); }
+.status.rejected      { background: #fbe9e7; color: var(--danger); }
+.status.pending       { background: #fff4e0; color: var(--warning); }
+.status.under-review  { background: #e8eef7; color: var(--primary); }
+
+/* ---------- PANELS ---------- */
+.panel { background: var(--surface); border-radius: var(--radius); padding: 20px 22px;
+         box-shadow: var(--shadow); margin: 18px 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: center;
+              margin-bottom: 14px; }
+.panel-head h3 { margin: 0; color: var(--primary); font-size: 17px; }
+.tag { background: var(--bg); color: var(--muted); font-size: 12px; padding: 3px 10px;
+       border-radius: 8px; }
+
+/* ---------- TABLES ---------- */
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th { text-align: left; padding: 10px; background: var(--bg);
+                 color: var(--muted); font-weight: 600; font-size: 13px; }
+.data-table td { padding: 12px 10px; border-bottom: 1px solid var(--border); }
+.data-table tr:hover { background: #fafbfd; }
+
+.search { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; width: 240px; }
+
+/* ---------- REVIEW ---------- */
+.review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.review-grid h4 { color: var(--primary); margin: 0 0 8px; }
+.quote { background: var(--bg); padding: 12px; border-left: 3px solid var(--accent);
+         font-style: italic; color: var(--text); border-radius: 6px; }
+.doc-check { list-style: none; padding: 0; margin: 0 0 16px; }
+.doc-check li { display: flex; justify-content: space-between; align-items: center;
+                padding: 8px 0; border-bottom: 1px solid var(--border); }
+.doc-check select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; }
+.actions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* ---------- NOTIF / CHART ---------- */
+.notif-list { list-style: none; padding: 0; margin: 0; }
+.notif-list li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.notif-list li:last-child { border-bottom: none; }
+
+.chart { display: flex; flex-direction: column; gap: 12px; }
+.bar { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.bar-label { width: 200px; color: var(--text); }
+.bar-track { flex: 1; background: var(--bg); border-radius: 8px; overflow: hidden; height: 26px; }
+.bar-fill { background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            color: #fff; height: 100%; display: flex; align-items: center;
+            justify-content: flex-end; padding: 0 12px; font-weight: 600; font-size: 12px;
+            border-radius: 8px; }
+
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.report-card { padding: 16px; border: 1px solid var(--border); border-radius: 10px; }
+.report-card h4 { margin: 0 0 6px; color: var(--primary); }
+.report-card p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .auth-form.two-col { grid-template-columns: 1fr; }
+  .auth-form.two-col .full { grid-column: span 1; }
+  .review-grid { grid-template-columns: 1fr; }
+}
